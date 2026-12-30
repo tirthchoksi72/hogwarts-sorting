@@ -1,53 +1,74 @@
-# Hogwarts Sorting and Grading Simulation
+# Hogwarts Sorting & Grading Simulation
 
-Welcome to the Hogwarts Sorting and Grading Simulation repository! This Python script simulates the sorting and grading process at Hogwarts School of Witchcraft and Wizardry, inspired by the magical world created by J.K. Rowling.
+> 📦 **Migrated from [@Tirthchoksi22](https://github.com/Tirthchoksi22/hogwarts-sorting)**: this is my own project, moved here from my original GitHub account. I lost access to that account after losing its security credentials (2FA/recovery), so I've moved all my repositories to this new account, [@tirthchoksi72](https://github.com/tirthchoksi72). The full commit history is preserved, and you can compare it with the original repo.
 
-## Table of Contents
 
-- [Features](#features)
-- [Getting Started](#getting-started)
-  - [Prerequisites](#prerequisites)
-  - [Installation](#installation)
-- [Usage](#usage)
-  - [Command-Line Mode](#command-line-mode)
-  - [Interactive Mode](#interactive-mode)
-- [Contributing](#contributing)
-- [Disclaimer](#disclaimer)
+![Hogwarts](./Hogwarts_project/Hogwarts.png)
+
+A Python command-line program that sorts students into Hogwarts houses based on a characteristic, and assigns each one a school grade from their birth year. It can process a whole CSV of students or sort a single person interactively.
 
 ## Features
 
-- Sorting based on characteristics: Students are assigned to houses based on their given characteristics.
-- Grade calculation: The script calculates the grade for each student based on their birth year.
-- Interactive experience: Users without command-line arguments can interactively input their details and receive their house and grade information.
-- Error handling: The script checks for correct command-line arguments, valid CSV files, and handles various edge cases.
+- **House sorting** by characteristic:
 
-## Getting Started
+  | House | Characteristics |
+  |---|---|
+  | Gryffindor | courage, loyalty, adventure, confidence |
+  | Hufflepuff | patience, dedication, honesty, smartness |
+  | Ravenclaw | wisdom, creativity, perfectionism |
+  | Slytherin | ambition, competitive, leadership, knowledge |
+  | No House | anything else |
 
-### Prerequisites
+- **Grade calculation:** `grade = (2022 − birth year) − 5`.
+- **CSV mode** reads an input CSV and writes the results to an output CSV.
+- **Interactive mode** prompts for name, characteristic and birth year when you run it without arguments.
+- **Input validation** for argument count and `.csv` file extensions, plus a friendly message for missing files.
 
-- Python 3.x
+## Requirements
 
-### Installation
+- Python 3.x, standard library only (`csv`, `sys`)
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Tirthchoksi22/hogwarts-sorting.git
-   cd hogwarts-sorting
 ## Usage
 
-### Command-Line Mode
-Run the script with command-line arguments specifying the input and output CSV files.
+```bash
+git clone https://github.com/tirthchoksi72/hogwarts-sorting.git
+cd hogwarts-sorting
+```
 
-### Interactive Mode
-If no command-line arguments are provided, the script will prompt you to input your name, characteristics, and birth year interactively.
+### CSV mode
 
-## Contributing
-Contributions to improve and expand the Hogwarts Sorting and Grading Simulation are welcome! If you find any bugs, have suggestions, or want to add new features, feel free to open an issue or submit a pull request.
+Prepare an input file such as `students.csv`:
+
+```csv
+name,characteristic,birthdate
+Harry,courage,2010
+Hermione,wisdom,2011
+Draco,ambition,2010
+```
+
+Run:
+
+```bash
+python Hogwarts_project/project.py students.csv sorted.csv
+```
+
+The output, `sorted.csv`:
+
+```csv
+name,house,Grade
+Harry,Griffindor,Grade 7
+Hermione,Ravenclaw,Grade 6
+Draco,Slytherin,Grade 7
+```
+
+### Interactive mode
+
+```bash
+python Hogwarts_project/project.py
+```
+
+Answer `yes`, then enter your name, a characteristic and your birth year. If you were born before 2005, the Sorting Hat says you're too old to be admitted.
 
 ## Disclaimer
-This project is a fan-created simulation inspired by the magical world of Harry Potter. It is not affiliated with or endorsed by J.K. Rowling or the official Harry Potter franchise.
 
-
-
-
-
+This is a fan-made project inspired by the world of Harry Potter. It isn't affiliated with or endorsed by J.K. Rowling or Warner Bros.
